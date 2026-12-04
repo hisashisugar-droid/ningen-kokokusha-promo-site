@@ -90,7 +90,7 @@ function noteRoute(url, ok, detail) {
 }
 
 function exitForDeploymentProtection(status) {
-  const statusText = status === 401 ? "Unauthorized" : "Forbidden";
+  const statusText = status === 302 ? "Vercel Login redirect" : status === 401 ? "Unauthorized" : "Forbidden";
   console.error(`ERROR: ${status} ${statusText} — Deployment Protection が有効です。
 次のいずれかを行ってください:
   1) 環境変数 VERCEL_AUTOMATION_BYPASS_SECRET に bypass secret を設定
@@ -113,6 +113,12 @@ async function request(url, { headers = {}, redirect = "follow", retries = 0 } =
         signal: controller.signal,
       });
       if (response.status === 401 || response.status === 403) exitForDeploymentProtection(response.status);
+      const responseUrl = new URL(response.url);
+      const location = response.headers.get("location") ?? "";
+      if ((responseUrl.hostname === "vercel.com" && /^\/(?:login|sso-api)/.test(responseUrl.pathname))
+        || /^https:\/\/vercel\.com\/(?:login|sso-api)/.test(location)) {
+        exitForDeploymentProtection(302);
+      }
       const body = Buffer.from(await response.arrayBuffer());
       lastResult = { response, body, error: null };
       if (response.status === 200 || attempt === retries) return lastResult;
@@ -195,7 +201,7 @@ if (apiStatusOk) {
 addResult("API", apiStatusOk && apiShapeOk, apiStatusOk ? `episodes ${apiEpisodes.length}件` : statusDetail(apiResult));
 
 const latestDetailUrls = apiEpisodes.map((episode) => episode.detailUrl).filter(Boolean);
-addResult("最新話リンクの形式", latestDetailUrls.length === apiEpisodes.length && latestDetailUrls.every((url) => /^\/episodes\/episode-[a-z0-9-]+$/.test(url)), `${latestDetailUrls.length}/${apiEpisodes.length}件`);
+addResult("最新話リンクの形式", latestDetailUrls.length > 0 && latestDetailUrls.length === apiEpisodes.length && latestDetailUrls.every((url) => /^\/episodes\/episode-[a-z0-9-]+$/.test(url)), `${latestDetailUrls.length}/${apiEpisodes.length}件`);
 await checkRoutes(latestDetailUrls.map(targetUrl), { label: "API最新話の詳細ページ" });
 
 const listingUrls = Array.from({ length: expectedListingCount }, (_, index) => (
