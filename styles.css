@@ -442,6 +442,35 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .starter-request a { margin-left: 0; }
 }
 
+/* Official LINE stickers, introduced after the cast. */
+.stickers-section { padding-top: 0; }
+.stickers-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding: 48px; border: var(--border); background: #e2e8cb; box-shadow: 9px 9px 0 var(--ink); }
+.stickers-copy h2 { font-size: clamp(32px, 3.9vw, 52px); line-height: 1.3; }
+.stickers-copy > p:not(.eyebrow) { font-size: 16px; line-height: 1.9; }
+.stickers-name { margin: 24px 0 14px; font-weight: 900; }
+.stickers-name span { display: inline-block; margin-left: 8px; padding: 1px 9px; font-size: 14px; border: 1px solid currentColor; }
+.stickers-button { margin-top: 12px; color: #fff; background: #16633b; }
+.stickers-copy .stickers-note { margin: 18px 0 0; font-size: 14px; color: #43503b; }
+.stickers-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.stickers-gallery figure { margin: 0; padding: 10px; background: var(--paper-light); box-shadow: 4px 5px 0 rgba(48,42,34,.18); transform: rotate(-3deg); transition: transform .24s ease; }
+.stickers-gallery figure:nth-child(2n) { transform: rotate(3deg); }
+.stickers-gallery img { width: 100%; height: auto; aspect-ratio: 370 / 320; object-fit: contain; }
+.footer-stickers { display: inline-block; margin-left: 20px; }
+@media (hover: hover) and (pointer: fine) {
+  .stickers-gallery figure:hover { transform: translateY(-5px) rotate(0); }
+}
+@media (max-width: 960px) {
+  .stickers-panel { gap: 30px; padding: 32px; }
+}
+@media (max-width: 720px) {
+  .stickers-section { padding-top: 0; }
+  .stickers-panel { grid-template-columns: minmax(0, 1fr); gap: 34px; padding: 28px 22px; }
+  .stickers-copy h2 { font-size: clamp(28px, 7.5vw, 38px); }
+  .stickers-button { width: 100%; }
+  .stickers-gallery { gap: 14px; }
+  .stickers-gallery figure { padding: 7px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
