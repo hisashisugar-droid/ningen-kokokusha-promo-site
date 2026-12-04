@@ -1,6 +1,18 @@
 # ニンゲン広告社 公式サイト — 切り絵リニューアル版
 
-LINEスタンプの切り絵世界を軸に再設計した、Vercel向けの公式サイトです。
+LINEスタンプの切り絵世界を軸に再設計した、Vercel向けの公式サイトです。主目的はおたよりの受付で、トップ直下にフォームを配置しています。「番組について」の直後に、編集部が選んだ「はじめての方へ」の3本を掲載しています。
+
+## エピソードの自動更新
+
+- 最新3話APIと静的生成は同じRSSパーサーを使います。
+- GitHub Actionsの `Refresh podcast episodes` が毎時17分（UTC）にRSSを確認します。GitHub側の混雑により実行が遅れる場合があります。
+- 内容に変更があった場合だけ、トップの最新3話・全エピソード・一覧・sitemap・文字起こしキャッシュを生成し、mainに更新をコミットします。Vercelの既存Git連携が再デプロイします。
+- 新着回が再デプロイより先に最新3話へ出ても、`/episodes/episode-…` をオンデマンド生成するため、詳細リンクを開けます。既存の静的ページを優先します。
+- RSS取得失敗時は直前の正常なデータまたはビルド時キャッシュを使います。取得失敗中に未確認の回へアクセスした場合は503を返し、一時的な障害を404として固定しません。
+- 手動更新はGitHub Actionsの `Run workflow`、または `npm run refresh:episodes`。RSSに変更がなければ生成・コミットしません。
+- `npm test` はデプロイ後の新着回、RSS障害時の復旧、同時アクセス、未存在回を検証します。
+
+切り絵の動きはロゴ・カード・社員紹介に限定し、OSの「視差効果を減らす」設定に従います。
 
 ## 構成
 
@@ -14,7 +26,10 @@ LINEスタンプの切り絵世界を軸に再設計した、Vercel向けの公�
 - `assets/member-*-kirie-v*.png`: 文字を除いた社員別の切り絵素材（ヒロシを含む）
 - `assets/presentation-kaidan.mp3`: Web限定音声「質疑応答」
 - `assets/01.png`〜`08.png`, `main.png`: 元の切り絵キャラクター素材
-- `api/episodes.js`: RSSから最新3話を取得し、各SpotifyエピソードへリンクするVercel Function
+- `api/episodes.js`: RSSから最新3話と詳細ページURLを返すVercel Function
+- `api/episode.js`: 再デプロイ前の新着回をオンデマンド生成するVercel Function
+- `lib/live-episodes.mjs`: RSSの共有キャッシュと障害時のフォールバック
+- `.github/workflows/refresh-episodes.yml`: RSSの変更を定期検知して静的ページを更新
 - `site.config.json`: サイトURL、RSS、Spotify番組URLの共通設定
 - `data/episodes-cache.json`: RSS障害時の静的生成に使う正規化済みキャッシュ
 - `scripts/build-episodes.mjs`: RSSからエピソード、50件単位の一覧、sitemap、robots、トップの最新3話を静的生成

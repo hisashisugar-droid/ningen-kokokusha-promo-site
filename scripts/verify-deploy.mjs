@@ -5,9 +5,10 @@ import { fileURLToPath } from "node:url";
 const rootDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const config = JSON.parse(await readFile(path.join(rootDirectory, "site.config.json"), "utf8"));
 const targetArgument = process.argv[2];
-const expectedEpisodeCount = 342;
-const expectedListingCount = 7;
-const expectedSitemapCount = 350;
+const cache = JSON.parse(await readFile(path.join(rootDirectory, "data", "episodes-cache.json"), "utf8"));
+const expectedEpisodeCount = cache.episodes.length;
+const expectedListingCount = Math.ceil(expectedEpisodeCount / 50);
+const expectedSitemapCount = expectedEpisodeCount + expectedListingCount + 1;
 const concurrency = 5;
 const timeoutMilliseconds = 10_000;
 const bypassSecret = process.env.VERCEL_AUTOMATION_BYPASS_SECRET ?? "";
@@ -192,6 +193,10 @@ if (apiStatusOk) {
 }
 
 addResult("API", apiStatusOk && apiShapeOk, apiStatusOk ? `episodes ${apiEpisodes.length}件` : statusDetail(apiResult));
+
+const latestDetailUrls = apiEpisodes.map((episode) => episode.detailUrl).filter(Boolean);
+addResult("最新話リンクの形式", latestDetailUrls.length === apiEpisodes.length && latestDetailUrls.every((url) => /^\/episodes\/episode-[a-z0-9-]+$/.test(url)), `${latestDetailUrls.length}/${apiEpisodes.length}件`);
+await checkRoutes(latestDetailUrls.map(targetUrl), { label: "API最新話の詳細ページ" });
 
 const listingUrls = Array.from({ length: expectedListingCount }, (_, index) => (
   targetUrl(index === 0 ? "/episodes" : `/episodes/page/${index + 1}`)

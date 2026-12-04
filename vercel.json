@@ -15,5 +15,17 @@
       "destination": "/episodes/page/:page",
       "permanent": true
     }
+  ],
+  "functions": {
+    "api/*.js": {
+      "includeFiles": "{site.config.json,scripts/build-episodes.mjs,lib/**,data/**}",
+      "maxDuration": 30
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/episodes/:slug(episode-[a-z0-9-]+)",
+      "destination": "/api/episode?slug=:slug"
+    }
   ]
 }

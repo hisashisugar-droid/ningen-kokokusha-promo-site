@@ -617,9 +617,9 @@ function sitemapXml(episodes, pageCount) {
   };
 }
 
-async function fetchRss() {
+async function fetchRss(timeoutMilliseconds = 30000) {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 30000);
+  const timeout = setTimeout(() => controller.abort(), timeoutMilliseconds);
 
   try {
     const response = await fetch(config.rssUrl, {
@@ -671,9 +671,12 @@ async function loadEpisodes() {
   }
 }
 
-async function build() {
-  const episodes = await loadEpisodes();
-  if (!episodes.length) return;
+async function build({ episodes: refreshedEpisodes } = {}) {
+  const episodes = refreshedEpisodes ?? await loadEpisodes();
+  if (!episodes.length) throw new Error("エピソードを取得できないため、生成を中止します。");
+  if (refreshedEpisodes) {
+    await writeFile(cachePath, `${JSON.stringify({ fetchedAt: new Date().toISOString(), episodes }, null, 2)}\n`);
+  }
   const transcripts = await loadTranscripts(episodes);
 
   const pageCount = Math.ceil(episodes.length / pageSize);
@@ -703,4 +706,8 @@ async function build() {
   console.log(`sitemap URL件数: ${sitemap.count}（エピソード${episodes.length} + 一覧${pageCount} + トップ1 = ${sitemap.expectedCount}）`);
 }
 
-await build();
+export { build, parseEpisodes, fetchRss, episodePage, relatedEpisodesFor };
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await build();
+}

@@ -124,10 +124,11 @@ function renderEpisodes(episodes) {
       const meta = [date, duration].filter(Boolean).join(" / ");
       const description = escapeHtml(truncateText(episode.description || "番組ページで詳細をご確認ください。"));
       const link = episode.link || "https://open.spotify.com/show/0hQ9393s1c4rJ1iu0iF4d3";
-      const episodeNumber = title.match(/#\s*(\d+)/)?.[1];
-      const detailLink = episodeNumber ? `/episodes/episode-${episodeNumber}` : link;
-      const trackingAttributes = episodeNumber
-        ? ""
+      const detailLink = /^\/episodes\/episode-(?:[0-9]+|archive-[a-z0-9]+)$/.test(episode.detailUrl || "")
+        ? episode.detailUrl : link;
+      const isInternal = detailLink.startsWith("/episodes/");
+      const trackingAttributes = isInternal
+        ? ' data-track="Episode click" data-track-location="latest"'
         : ' data-track="Spotify click" data-track-location="latest-episode-fallback"';
 
       return `
@@ -135,7 +136,7 @@ function renderEpisodes(episodes) {
           <p class="episode-meta">${escapeHtml(meta)}</p>
           <h4>${title}</h4>
           <p>${description}</p>
-          <a href="${escapeHtml(detailLink)}"${episodeNumber ? "" : ' target="_blank" rel="noopener"'}${trackingAttributes}>エピソードを開く</a>
+          <a href="${escapeHtml(detailLink)}"${isInternal ? "" : ' target="_blank" rel="noopener"'}${trackingAttributes}>${isInternal ? "エピソードを開く" : "配信ページで聴く"}</a>
         </article>
       `;
     })

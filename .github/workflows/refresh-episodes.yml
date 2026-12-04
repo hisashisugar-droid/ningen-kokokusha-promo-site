@@ -1,0 +1,43 @@
+name: Refresh podcast episodes
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-podcast-episodes
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run refresh:episodes
+      - run: node scripts/validate-jsonld.mjs
+        # The script generates HTML only when RSS changes; no files means no change.
+        if: hashFiles('episodes/index.html') != ''
+      - name: Commit updated episode content
+        shell: bash
+        run: |
+          git add data/episodes-cache.json data/transcripts index.html sitemap.xml robots.txt
+          if git diff --cached --quiet; then
+            echo 'No feed changes.'
+            exit 0
+          fi
+          # Keep the site's existing author identity for Vercel's Git integration.
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git commit -m "chore: refresh podcast episodes from RSS"
+          git push origin HEAD:main

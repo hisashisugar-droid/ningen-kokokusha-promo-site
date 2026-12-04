@@ -1,3 +1,4 @@
+import { createRequire } from "node:module";
 import { createReadStream } from "node:fs";
 import { access, readFile, stat } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -7,6 +8,8 @@ import { handleEpisodesRequest } from "./run-function.mjs";
 
 const rootDirectory = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const vercelConfig = JSON.parse(await readFile(path.join(rootDirectory, "vercel.json"), "utf8"));
+const require = createRequire(import.meta.url);
+const episodeHandler = require("../api/episode.js");
 const port = Number(process.argv[2] || 4180);
 const host = "127.0.0.1";
 
@@ -163,6 +166,13 @@ const server = createServer(async (request, response) => {
       return;
     }
 
+    const episodeMatch = pathname.match(/^\/episodes\/(episode-[a-z0-9-]+)$/);
+    if (episodeMatch) {
+      request.query = { slug: episodeMatch[1] };
+      response.status = (code) => { response.statusCode = code; return response; };
+      await episodeHandler(request, response);
+      return;
+    }
     await sendNotFound(request, response);
   } catch (error) {
     console.error(error);

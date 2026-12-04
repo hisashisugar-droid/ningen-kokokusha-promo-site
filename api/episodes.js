@@ -1,53 +1,3 @@
-const { rssUrl: RSS_URL } = require("../site.config.json");
-
-function decodeEntities(value = "") {
-  const entities = {
-    amp: "&",
-    apos: "'",
-    gt: ">",
-    lt: "<",
-    quot: '"',
-  };
-
-  return value
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1")
-    .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
-    .replace(/&#x([a-fA-F0-9]+);/g, (_, code) => String.fromCharCode(parseInt(code, 16)))
-    .replace(/&([a-z]+);/gi, (match, entity) => entities[entity] || match);
-}
-
-function stripHtml(value = "") {
-  return decodeEntities(value)
-    .replace(/<br\s*\/?>/gi, " ")
-    .replace(/<\/p>/gi, " ")
-    .replace(/<[^>]+>/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function readTag(block, tagName) {
-  const escapedTag = tagName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const match = block.match(new RegExp(`<${escapedTag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${escapedTag}>`, "i"));
-
-  return match ? decodeEntities(match[1]).trim() : "";
-}
-
-function getDescription(block) {
-  return stripHtml(readTag(block, "itunes:summary") || readTag(block, "description"));
-}
-
-function parseEpisodes(xml) {
-  const itemBlocks = xml.match(/<item[\s\S]*?<\/item>/gi) || [];
-
-  return itemBlocks.slice(0, 3).map((block) => ({
-    title: stripHtml(readTag(block, "title")),
-    pubDate: stripHtml(readTag(block, "pubDate")),
-    duration: stripHtml(readTag(block, "itunes:duration")),
-    description: getDescription(block),
-    link: stripHtml(readTag(block, "link")),
-  }));
-}
-
 async function resolveSpotifyEpisodeLink(episode) {
   const episodeId = episode.link.match(/-([a-z0-9]+)(?:[?#].*)?$/i)?.[1];
 
@@ -55,6 +5,7 @@ async function resolveSpotifyEpisodeLink(episode) {
 
   try {
     const pageResponse = await fetch(episode.link, {
+      signal: AbortSignal.timeout(4000),
       headers: {
         "user-agent": "ningen-kokokusha-promo-site/1.0",
       },
@@ -77,26 +28,25 @@ async function resolveSpotifyEpisodeLink(episode) {
 }
 
 module.exports = async function handler(request, response) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    response.setHeader("Allow", "GET, HEAD");
+    return response.status(405).end();
+  }
   try {
-    const rssResponse = await fetch(RSS_URL, {
-      headers: {
-        "user-agent": "ningen-kokokusha-promo-site/1.0",
-      },
-    });
-
-    if (!rssResponse.ok) {
-      throw new Error(`RSS request failed: ${rssResponse.status}`);
-    }
-
-    const xml = await rssResponse.text();
-    const episodes = await Promise.all(parseEpisodes(xml).map(resolveSpotifyEpisodeLink));
-
-    response.setHeader("Cache-Control", "s-maxage=900, stale-while-revalidate=3600");
-    response.status(200).json({ episodes });
+    const { loadLiveEpisodes } = await import("../lib/live-episodes.mjs");
+    const { episodes, stale } = await loadLiveEpisodes();
+    const latest = await Promise.all(episodes.slice(0, 3).map((episode) => resolveSpotifyEpisodeLink({
+      title: episode.title,
+      pubDate: episode.pubDate,
+      duration: episode.duration,
+      description: episode.description,
+      link: episode.spotifyUrl,
+      detailUrl: `/episodes/${episode.slug}`,
+    })));
+    response.setHeader("Cache-Control", stale ? "s-maxage=30" : "s-maxage=300, stale-while-revalidate=600");
+    response.status(200).json({ episodes: latest });
   } catch (error) {
-    response.status(502).json({
-      episodes: [],
-      message: "Failed to load episodes.",
-    });
+    response.setHeader("Cache-Control", "no-store");
+    response.status(502).json({ episodes: [], message: "Failed to load episodes." });
   }
 };

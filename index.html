@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>ニンゲン広告社 | 人文知でマーケティングを学ぶPodcast</title>
-    <meta name="description" content="日常の違和感を、マーケティングの教材に。Podcast『ニンゲン広告社』公式サイト。" />
+    <meta name="description" content="人間がわかると、マーケティングがおもしろくなる。Podcast『ニンゲン広告社』公式サイト。テーマのリクエストやお悩み、番組への感想をお送りください。" />
     <meta name="theme-color" content="#f2ead9" />
     <meta property="og:title" content="ニンゲン広告社" />
     <meta property="og:description" content="人文知でマーケティングを学ぶPodcast。人間の可笑しみから、使えるインサイトを掘り起こします。" />
@@ -51,17 +51,18 @@
       </button>
       <nav id="site-nav" class="site-nav" aria-label="メインナビゲーション">
         <a href="#about">番組について</a>
+        <a href="#start">はじめての方へ</a>
         <a href="#members">社員紹介</a>
         <a href="#listen">聴く</a>
         <a href="#secret">秘密</a>
-        <a class="nav-request" href="#request">おたより</a>
+        <a class="nav-request" href="#request" data-track="Request CTA click" data-track-location="navigation">おたよりを送る</a>
       </nav>
     </header>
 
     <main id="main">
       <section id="top" class="hero" aria-labelledby="hero-title">
         <div class="hero-visual">
-          <h1 id="hero-title" class="visually-hidden">ニンゲン広告社</h1>
+
           <picture>
             <source srcset="./assets/hero-recording-kirie-v4-canonical-faces.avif" type="image/avif" />
             <source srcset="./assets/hero-recording-kirie-v4-canonical-faces.webp" type="image/webp" />
@@ -73,15 +74,26 @@
           </div>
         </div>
         <div class="hero-panel">
-          <p class="hero-copy">
-            日常のモヤモヤも、広告の疑問も、社会の空気も。<br />
-            人文知の力で、<strong>使えるインサイト</strong>に解釈し直す番組です。
-          </p>
-          <div class="hero-actions" aria-label="主要リンク">
-            <a class="button primary" href="https://open.spotify.com/show/0hQ9393s1c4rJ1iu0iF4d3?si=2be7f99b73c1443c" target="_blank" rel="noopener" data-track="Spotify click" data-track-location="hero">Spotifyで聴く <span aria-hidden="true">↗</span></a>
-            <a class="button ink" href="https://podcasts.apple.com/jp/podcast/%E3%83%8B%E3%83%B3%E3%82%B2%E3%83%B3%E5%BA%83%E5%91%8A%E7%A4%BE/id1630515609" target="_blank" rel="noopener">Appleで聴く <span aria-hidden="true">↗</span></a>
-            <a class="button request-cta" href="#request">おたよりを送る <span aria-hidden="true">↓</span></a>
+          <div class="hero-message">
+            <h1 id="hero-title">人間がわかると、<br /><em>マーケティングが<br class="mobile-break" />おもしろくなる。</em></h1>
+            <p class="hero-copy">日常の違和感から、消費者心理、広告の裏側まで。<br />広告屋たちが、人文知と現場の経験で読み解くポッドキャスト。</p>
           </div>
+          <div class="hero-actions" aria-label="主要リンク">
+            <a class="button primary hero-request" href="#request" data-track="Request CTA click" data-track-location="hero">おたよりを書く</a>
+            <p class="hero-listen-links"><a href="https://open.spotify.com/show/0hQ9393s1c4rJ1iu0iF4d3" target="_blank" rel="noopener" data-track="Spotify click" data-track-location="hero">Spotifyで聴く</a><a href="https://podcasts.apple.com/jp/podcast/id1630515609" target="_blank" rel="noopener" data-track="Apple click" data-track-location="hero">Appleで聴く</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="request" class="request-section" aria-labelledby="request-title">
+        <img class="request-stamp" src="./assets/member-motchan-kirie-v2.png" alt="" width="1349" height="1166" loading="lazy" decoding="async" />
+        <div class="request-inner">
+          <div class="request-content"><p class="eyebrow">おたより</p><h2 id="request-title">そのモヤモヤ、<br />番組にどうぞ。</h2><p>取り上げてほしいテーマ、広告・マーケティングのお悩み、番組への感想。ひとことから、お待ちしています。</p></div>
+          <div class="request-card"><iframe id="requestFrame" name="requestFrame" title="リクエスト送信用フレーム" class="request-frame"></iframe><form id="requestForm" class="request-form" method="POST" target="requestFrame" data-track="Request submitted">
+            <input type="hidden" name="fvv" value="1" /><input type="hidden" name="pageHistory" value="0" /><input type="hidden" name="fbzx" value="-7498536633323751196" /><input type="hidden" name="submissionTimestamp" value="-1" />
+            <div class="request-grid"><label class="request-field"><span>お名前・ラジオネーム <small>任意</small></span><input id="requestName" name="entry.125613912" type="text" autocomplete="name" placeholder="例：広告勉強中" /></label><label class="request-field"><span>種別</span><select id="requestCategory"><option value="マーケターのお悩みやバズワードの探索">マーケターのお悩みやバズワードの探索</option><option value="マーケティング教室で扱ってほしいテーマ">マーケティング教室で扱ってほしいテーマ</option><option value="広告業界ニュースのリクエスト">広告業界ニュースのリクエスト</option><option value="番組への感想・その他">番組への感想・その他</option></select></label><label class="request-field full"><span>リクエスト内容 <small>必須</small></span><textarea id="requestMessage" name="entry.1992023725" required maxlength="520" placeholder="聞いてみたいこと、相談したいこと、取り上げてほしい業界やトレンドなど"></textarea></label></div>
+            <div class="request-actions"><button class="button primary" type="submit">送信する</button><button class="button outline" type="button" id="requestCopyButton">内容をコピー</button></div><p class="request-note" id="requestNote" role="status">送信内容はGoogleフォームに保存されます。</p>
+          </form></div>
         </div>
       </section>
 
@@ -110,6 +122,19 @@
           <img src="./assets/ningen-kokokusha-five-characters-v4-hisashi-reclining.png" alt="坐禅をするハヤミ、横になったヒサシを含むニンゲン広告社の5人" width="1860" height="845" loading="lazy" decoding="async" />
           <p>弊社は多様性が原動力！</p>
         </div>
+      </section>
+
+      <section id="start" class="section starter-section reveal" aria-labelledby="starter-title">
+        <div class="section-heading split-heading">
+          <div><p class="eyebrow">はじめての方へ</p><h2 id="starter-title">まずは、<br />気になる1本から。</h2></div>
+          <p>番組の入り口に選んだ3本。<br />あなたは、どの問いが気になりますか？</p>
+        </div>
+        <div class="starter-grid">
+          <article class="starter-card"><p class="starter-tag">メディアの見方が変わる</p><h3>ラジオは<br />オワコンなのか？</h3><p>「電波を売る」から「声で人と繋がる」へ。ラジオの変化を、事業の捉え直しから考えます。</p><p class="starter-meta">#278 · 25分39秒</p><a href="/episodes/episode-278" data-track="Starter episode click" data-track-location="starter-278">この回を聴く</a></article>
+          <article class="starter-card"><p class="starter-tag">クイズで発想をほぐす</p><h3>あの大ヒット商品は<br />実は失敗作だった？</h3><p>ポストイットやSlackの意外な共通点。失敗や誤用がヒットに変わる理由を、クイズで探ります。</p><p class="starter-meta">#276 · 28分58秒</p><a href="/episodes/episode-276" data-track="Starter episode click" data-track-location="starter-276">この回を聴く</a></article>
+          <article class="starter-card"><p class="starter-tag">若者の「今」を知る</p><h3>若者はなぜ<br />日常を共有するのか？</h3><p>日常をつなぐアプリ「setlog」。SNS疲れや、身近な人とだけ共有したい気持ちを読み解きます。</p><p class="starter-meta">#289 · 15分20秒</p><a href="/episodes/episode-289" data-track="Starter episode click" data-track-location="starter-289">この回を聴く</a></article>
+        </div>
+        <p class="starter-request">聴いて浮かんだ疑問も、ぜひ。<a href="#request" data-track="Request CTA click" data-track-location="starter">番組におたよりを書く</a></p>
       </section>
 
       <section class="schedule-section" aria-labelledby="schedule-title">
@@ -156,22 +181,22 @@
           </div>
           <div class="latest-episodes" aria-live="polite"><div class="latest-episodes-heading"><div><p class="eyebrow light">最新エピソード</p><h3>最近の配信</h3></div><a class="episode-index-link" href="/episodes">エピソード一覧 →</a></div><div id="episodeList" class="episode-list"><!-- EPISODE_LIST_START -->
 <article class="episode-card">
-  <p class="episode-meta">2026年10月21日(水) / 25分39秒</p>
-  <h4>ラジオはオワコンなのか？ #278</h4>
-  <p>テレビやネットに押され幾度も衰退を囁かれたラジオが、なぜ荒波をサヴァイブし、そして今や逆襲を果たしているのか？ その鍵は「電波を売る」から「声で人と繋がる」への事業定義の転換にありました。視覚情報がないからこそ湧く想像力や1対1の親密さ、…</p>
-  <a href="/episodes/episode-278">エピソードを開く</a>
+  <p class="episode-meta">2026年12月4日(金) / 19分17秒</p>
+  <h4>流行語大賞を広告屋が予想。「誰を呼べるか」で変わる本命候補？ #久しぶりハヤミ #291</h4>
+  <p>流行語大賞、皆さんなら何を選びますか？ 「好きすぎて滅」「ドパガキ」「フレネミー」……知っているようで説明できない言葉から、初耳の言葉まで。今年のノミネート語を前に、海外帰りのハヤミと広告屋が大賞予想に挑みます。 結果発表の１時間前に収録…</p>
+  <a href="/episodes/episode-291">エピソードを開く</a>
 </article>
 <article class="episode-card">
-  <p class="episode-meta">2026年10月19日(月) / 13分37秒</p>
-  <h4>マーケターの脳汁はいつ出るのか？ #277</h4>
-  <p>代理店と事業会社では、マーケターが大興奮する瞬間はどう違うのか！？ 「仕事の喜び」を感じる時は？相手はどう違うのか。伝達ミスで無意味な1時間のプレゼンをした失敗、若手を登壇させにくい育成のジレンマ、PR施策が思わぬ形でバズった体験をたどり…</p>
-  <a href="/episodes/episode-277">エピソードを開く</a>
+  <p class="episode-meta">2026年12月2日(水) / 52分16秒</p>
+  <h4>これさえ聞けば今年もバッチリ！ 今年売れた商品の意外な共通点は？ 2026年ヒット商品・日経トレンディ #290</h4>
+  <p>今年のヒット商品、目印チャームや立体シール、トイデジなど「身近でちいさなもの」ばかり売れていませんか？ 年末恒例の総決算！日経トレンディ発表「2026年ヒット商品ベスト30」を1位から30位まで一気に総ざらいします。TikTok Shop…</p>
+  <a href="/episodes/episode-290">エピソードを開く</a>
 </article>
 <article class="episode-card">
-  <p class="episode-meta">2026年10月14日(水) / 28分58秒</p>
-  <h4>あの大ヒット商品は実は失敗作だった？ 【広告ウルトラクイズ】#276</h4>
-  <p>帰ってきたぜ！広告トリビアのクイズ大会！ 今回はセレンディピティだ！ ポストイットやSlackの共通点とは？実はどれも「開発の失敗」や「意外な誤用」から生まれた大ヒット商品です。今回のクイズでは、作り手の意図と受け手の解釈のズレが引き起こ…</p>
-  <a href="/episodes/episode-276">エピソードを開く</a>
+  <p class="episode-meta">2026年11月30日(月) / 15分20秒</p>
+  <h4>setlog ! 若者はなぜ日常を共有するのか？ 今年の代表的アプリ解説！ #289</h4>
+  <p>Xやインスタに毎日投稿するSNS疲れを感じていませんか？旧SNSに代わってZ世代の間で大流行しているのが「セットログ」というアプリ！ 今回はZ世代代表のもっちゃんをゲストに迎え、1時間に1回・2秒の動画をつないで1日のVlogを作るアプリ…</p>
+  <a href="/episodes/episode-289">エピソードを開く</a>
 </article>
 <!-- EPISODE_LIST_END --></div></div>
         </div>
@@ -200,17 +225,7 @@
         </div></div>
       </section>
 
-      <section id="request" class="request-section" aria-labelledby="request-title">
-        <img class="request-stamp" src="./assets/member-motchan-kirie-v2.png" alt="" width="1349" height="1166" loading="lazy" decoding="async" />
-        <div class="request-inner reveal">
-          <div class="request-content"><p class="eyebrow">おたより</p><h2 id="request-title">ひとことどうぞ！</h2><p>取り上げてほしいテーマ、広告・マーケティングのお悩み、番組への感想をお送りください。</p></div>
-          <div class="request-card"><iframe id="requestFrame" name="requestFrame" title="リクエスト送信用フレーム" class="request-frame"></iframe><form id="requestForm" class="request-form" method="POST" target="requestFrame" data-track="Request submitted">
-            <input type="hidden" name="fvv" value="1" /><input type="hidden" name="pageHistory" value="0" /><input type="hidden" name="fbzx" value="-7498536633323751196" /><input type="hidden" name="submissionTimestamp" value="-1" />
-            <div class="request-grid"><label class="request-field"><span>お名前・ラジオネーム</span><input id="requestName" name="entry.125613912" type="text" autocomplete="name" placeholder="例：広告勉強中" /></label><label class="request-field"><span>種別</span><select id="requestCategory"><option value="マーケターのお悩みやバズワードの探索">マーケターのお悩みやバズワードの探索</option><option value="マーケティング教室で扱ってほしいテーマ">マーケティング教室で扱ってほしいテーマ</option><option value="広告業界ニュースのリクエスト">広告業界ニュースのリクエスト</option><option value="番組への感想・その他">番組への感想・その他</option></select></label><label class="request-field full"><span>リクエスト内容</span><textarea id="requestMessage" name="entry.1992023725" required maxlength="520" placeholder="聞いてみたいこと、相談したいこと、取り上げてほしい業界やトレンドなど"></textarea></label></div>
-            <div class="request-actions"><button class="button primary" type="submit">送信する</button><button class="button outline" type="button" id="requestCopyButton">内容をコピー</button></div><p class="request-note" id="requestNote">送信内容はGoogleフォームに保存されます。</p>
-          </form></div>
-        </div>
-      </section>
+
     </main>
 
     <dialog id="memberDialog" class="member-dialog" aria-labelledby="memberDialogName"><div class="member-dialog-card"><button class="member-dialog-close" type="button" aria-label="社員紹介を閉じる">×</button><span id="memberDialogWipe" class="member-dialog-wipe" aria-hidden="true"></span><p id="memberDialogRole" class="member-dialog-role">Role</p><h2 id="memberDialogName">社員名</h2><p id="memberDialogBody" class="member-dialog-body">社員紹介</p></div></dialog>
