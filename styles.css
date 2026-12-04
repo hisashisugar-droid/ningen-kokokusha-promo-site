@@ -286,7 +286,7 @@ button { color: inherit; }
 .js .reveal { opacity: 0; transform: translateY(25px); transition: opacity .7s ease, transform .7s ease; }
 .reveal.is-visible { opacity: 1; transform: none; }
 
-/* Give letters and both listening platforms equal weight at the top. */
+/* Equal-size actions with a distinct color for each platform. */
 html { scroll-padding-top: 94px; }
 .hero-visual { max-width: 1100px; overflow: hidden; }
 .hero-scene { width: 100%; height: auto; }
@@ -412,7 +412,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 
 @media (max-width: 960px) {
   .hero-panel { grid-template-columns: minmax(0, 1fr); }
-  .hero-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: stretch; }
+  .hero-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
   .starter-grid { gap: 18px; }
   .starter-card { padding: 24px 18px; }
 }
@@ -437,6 +437,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .starter-card h3 { font-size: 27px; }
   .starter-request a { margin-left: 0; }
 }
+
+.button.platform-spotify, .listen-links a.platform-spotify { color: #121212; background: #1ed760; }
+.button.platform-apple, .listen-links a.platform-apple { color: #fff; background: #872ec4; }
+.button.platform-amazon, .listen-links a.platform-amazon { color: #121212; background: #25d1da; }
+.listen-links a[class^="platform-"] span { color: inherit; font-size: 14px; }
 
 /* Official LINE stickers, introduced after the cast. */
 .stickers-section { padding-top: 0; }
