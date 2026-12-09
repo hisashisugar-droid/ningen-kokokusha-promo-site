@@ -1,6 +1,18 @@
 {
-  "fetchedAt": "2026-12-07T03:30:48.156Z",
+  "fetchedAt": "2026-12-09T02:37:56.347Z",
   "episodes": [
+    {
+      "title": "なぜ人は無駄なことにお金を払うのか？ #293 #有閑階級の理論",
+      "guid": "80a5c758-bea5-4d20-9111-dff685f32070",
+      "number": "293",
+      "slug": "episode-293",
+      "pubDate": "Tue, 08 Dec 2026 21:30:00 GMT",
+      "duration": "00:24:58",
+      "description": "我々は役に立たないものになぜこんなに惹かれるのでしょう？\n\n家事は少しでも早く終わらせたいのに、推しの行列には何時間でも並べる。生活の便利さを求める一方で、あえて不便な旅にお金を払う。効率を大切にしているはずの私たちも、好きなものの前ではずいぶん非合理です。\n\n人に「すごい」と思われたい気持ちも、秘密の楽しみも、同じ無駄遣いの中に潜んでいます。100年以上前の名著『有閑階級の理論』を読むと、いつもの買い物や趣味が少し違って見えてきます。",
+      "spotifyUrl": "https://podcasters.spotify.com/pod/show/ningenradio/episodes/293-e3tl8a1",
+      "transcriptUrl": "https://transcript-files.spotifycdn.com/0hQ9393s1c4rJ1iu0iF4d3/5NpCARxiipPb6klYbcmmFO/transcript.srt",
+      "transcriptType": "application/x-subrip"
+    },
     {
       "title": "資料の文字の色分けは激しく重要 #292 #パワーポイント",
       "guid": "deadee3a-99bf-4739-a3a2-da63cd7a2fec",
