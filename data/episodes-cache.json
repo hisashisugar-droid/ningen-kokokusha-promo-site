@@ -1,6 +1,18 @@
 {
-  "fetchedAt": "2026-12-09T02:37:56.347Z",
+  "fetchedAt": "2026-12-14T05:04:57.946Z",
   "episodes": [
+    {
+      "title": "AIに丸投げする若手、どう育てる？ #294 #生成AIと人材育成",
+      "guid": "e586dc8d-e8b3-4f44-820b-228f2fa72946",
+      "number": "294",
+      "slug": "episode-294",
+      "pubDate": "Sun, 13 Dec 2026 21:30:00 GMT",
+      "duration": "00:09:26",
+      "description": "AIに任せる仕事は、AI抜きでも自分でできますか？\n\n企画書の文章を書く。情報をチャートにする。ストーリーを組み立てる、など。若いうちに試行錯誤して覚えていた仕事が、今はAIに頼めば形になってしまう。でも、その過程を飛ばして、使いこなす側に回れるのかが気になります。\n\nAIに任せる仕事こそ、自分でもできる力が必要ではないか。そうでなければ、的確なディレクションも、仕上がりの良し悪しの判定もできない。AIに頼る前に身につけておきたいスキルと、若手の育て方を考えます。",
+      "spotifyUrl": "https://podcasters.spotify.com/pod/show/ningenradio/episodes/AI-294-AI-e3u59s8",
+      "transcriptUrl": "https://transcript-files.spotifycdn.com/0hQ9393s1c4rJ1iu0iF4d3/28mFakdwwVK4LEBJiZiRaX/transcript.srt",
+      "transcriptType": "application/x-subrip"
+    },
     {
       "title": "なぜ人は無駄なことにお金を払うのか？ #293 #有閑階級の理論",
       "guid": "80a5c758-bea5-4d20-9111-dff685f32070",
