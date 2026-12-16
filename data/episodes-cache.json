@@ -1,6 +1,18 @@
 {
-  "fetchedAt": "2026-12-14T05:04:57.946Z",
+  "fetchedAt": "2026-12-16T18:56:36.063Z",
   "episodes": [
+    {
+      "title": "企業ロゴの由来、ほとんど後付けなのでは？ #295",
+      "guid": "9001b723-8e29-4724-be10-a9cc8ebc3df3",
+      "number": "295",
+      "slug": "episode-295",
+      "pubDate": "Tue, 15 Dec 2026 21:30:00 GMT",
+      "duration": "00:22:20",
+      "description": "そのロゴに込めた理念、本当に最初から考えていたのだろうか？（いやない）\n\n「社会との調和」「未来への情熱」。企業サイトに並ぶロゴの解説を読むと、どんな線や色にも意味が詰まっているように見えます。仕事ではありがたく引用するけれど、ふと後付けに感じてしまう瞬間も。\n\nでも、ロゴが生まれた現場の事情をたどると、立派な説明とは少し違う景色が見えてきます。フェラーリやナイキ、マクドナルドのロゴマークを見比べながら、企業が語る物語を、いったん疑ってみたいと思います。",
+      "spotifyUrl": "https://podcasters.spotify.com/pod/show/ningenradio/episodes/295-e3u5a6k",
+      "transcriptUrl": "https://transcript-files.spotifycdn.com/0hQ9393s1c4rJ1iu0iF4d3/03xQXRlXYHnPY17VEjz2xY/transcript.srt",
+      "transcriptType": "application/x-subrip"
+    },
     {
       "title": "AIに丸投げする若手、どう育てる？ #294 #生成AIと人材育成",
       "guid": "e586dc8d-e8b3-4f44-820b-228f2fa72946",
