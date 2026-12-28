@@ -1,6 +1,18 @@
 {
-  "fetchedAt": "2026-12-23T09:58:07.118Z",
+  "fetchedAt": "2026-12-28T06:30:45.405Z",
   "episodes": [
+    {
+      "title": "AIが議事録を書く時代、何をメモする？ #298 #会議とメモ術",
+      "guid": "8f1922ed-e908-4664-b24f-6aacf59b19d8",
+      "number": "298",
+      "slug": "episode-298",
+      "pubDate": "Sun, 27 Dec 2026 21:30:00 GMT",
+      "duration": "00:08:44",
+      "description": "今の時代、AIが会議の内容を全部書き起こしてくれるわけで、我々は何をノートやアプリにメモすればいいのでしょうか？\n\n会議で話されたことを全部書き留めようとすると、メモを取るだけで忙しくなってしまいます。AIに議事録を作ってもらえるなら、その分、話を聞いて考えることに集中できそうなもの。でもなぜかメモを手放せない人類。\n\nその中で「ここが大事だな」「こういうことか」と気づいたことを、自分の言葉でメモしておく。メモは、あとで会議の内容を確認するためではなく、会議を創造的にレベルアップさせるためにも使えるんです。「どのメモツールがいい？」という相談から、そんなメモの使い方を考えました。",
+      "spotifyUrl": "https://podcasters.spotify.com/pod/show/ningenradio/episodes/AI-298-e3v57dv",
+      "transcriptUrl": "https://transcript-files.spotifycdn.com/0hQ9393s1c4rJ1iu0iF4d3/1ITPjnATehEYSbnhwFwGUD/transcript.srt",
+      "transcriptType": "application/x-subrip"
+    },
     {
       "title": "マクドナルドのロゴの由来は頭文字じゃない？ #297 #ロゴマーク",
       "guid": "20dc095f-3822-4493-aa81-89471d07f06b",
