@@ -1,6 +1,18 @@
 {
-  "fetchedAt": "2026-12-28T06:30:45.405Z",
+  "fetchedAt": "2026-12-29T23:37:41.177Z",
   "episodes": [
+    {
+      "title": "そのショート動画、なぜバズってる？ #299 #SNS #ショート動画",
+      "guid": "11608499-7a8d-4136-af1b-25e19b314d6f",
+      "number": "299",
+      "slug": "episode-299",
+      "pubDate": "Tue, 29 Dec 2026 21:30:00 GMT",
+      "duration": "00:29:22",
+      "description": "そのショート動画、なぜ最後まで見てしまうのでしょうか。\n\n歌が上手い。モノマネが似ている。ペットがかわいい。そんな動画がいくらでも流れてくる中で、「そこに目をつけたか」と言いたくなるクリエーターがいます。なにげない部屋での自撮りにも、つい誰かに教えたくなる工夫が隠れているんです。\n\nTikTokやInstagramのショート動画で人気を集める人たちを題材に、話題化の切り口を考えるクイズです。実際の動画を検索する前に、どんな仕掛けか想像しながら、クイズに参加してみてください！",
+      "spotifyUrl": "https://podcasters.spotify.com/pod/show/ningenradio/episodes/299-SNS-e3v57rm",
+      "transcriptUrl": "https://transcript-files.spotifycdn.com/0hQ9393s1c4rJ1iu0iF4d3/6aRV5tsV4dWbIvdkB9kqm1/transcript.srt",
+      "transcriptType": "application/x-subrip"
+    },
     {
       "title": "AIが議事録を書く時代、何をメモする？ #298 #会議とメモ術",
       "guid": "8f1922ed-e908-4664-b24f-6aacf59b19d8",
